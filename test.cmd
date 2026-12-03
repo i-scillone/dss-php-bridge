@@ -1,0 +1,2 @@
+@echo off
+%JAVA_HOME%\bin\java -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NUL -Dorg.slf4j.simpleLogger.showDateTime=true "-Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss" -Dorg.slf4j.simpleLogger.log.eu.europa.esig.dss=info -Dorg.slf4j.simpleLogger.log.org.apache.hc.client5.http.headers=off -Dorg.slf4j.simpleLogger.log.org.apache.hc.client5.http.wire=off -jar target\dss-php-bridge-1.0.0.jar Test_firma_dig.pdf.p7m >output.txt 2>debug.log

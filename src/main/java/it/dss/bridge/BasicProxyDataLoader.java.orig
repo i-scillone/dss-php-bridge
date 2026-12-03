@@ -1,0 +1,17 @@
+package it.dss.bridge;
+
+import eu.europa.esig.dss.service.http.commons.CommonsDataLoader;
+import org.apache.hc.client5.http.auth.StandardAuthScheme;
+import org.apache.hc.client5.http.config.RequestConfig;
+
+import java.util.Collections;
+
+public class BasicProxyDataLoader extends CommonsDataLoader {
+
+    @Override
+    protected RequestConfig.Builder getRequestConfigBuilder() {
+        return super.getRequestConfigBuilder()
+                .setProxyPreferredAuthSchemes(
+                    Collections.singletonList(StandardAuthScheme.BASIC));
+    }
+}

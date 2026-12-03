@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verifica firma digitale</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <h1>Verifica firma digitale</h1>
+        <form method="post" enctype="multipart/form-data">
+            <div>
+                <label for="doc" class="form-label">Documento firmato</label>
+                <input id="doc" name="doc" type="file" class="form-control">
+            </div>
+            <div class="mt-1">
+                <button id="engage" name="engage" type="submit" class="btn btn-primary">Controlla</button>
+            </div>
+        </form>
+<?php
+define('CMD','C:\Users\ivan.scillone\SICID\jre\bin\java.exe -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NUL -jar C:\apache\htdocs\dss-php-bridge\target\dss-php-bridge-1.0.0.jar ');
+function recurse(object $x,int $level=0)
+{
+    echo str_repeat('    ',$level)."<b>{$x->getName()}: </b>";
+    if ($x->count()>0) {
+        echo PHP_EOL;
+        foreach ($x->children() as $child) {
+            recurse($child,$level+1);
+        }
+    } else {
+        echo $x.PHP_EOL;
+    }
+}
+if (file_exists('output.txt')) {
+    $out=file_get_contents('output.txt');
+    $obj=json_decode($out);
+    echo "<div><b>Status:</b> {$obj->status}</div>";
+    echo "<div><b>File:</b> {$obj->file}</div>";
+    echo '<pre>';
+    $xml=new SimpleXMLElement($obj->simpleReport);
+    recurse($xml);
+    /*
+    $xml=new SimpleXMLElement($obj->detailedReport);
+    recurse($xml);
+    $xml=new SimpleXMLElement($obj->diagnosticData);
+    recurse($xml);
+    */
+    echo "</pre>\n";
+} elseif (isset($_POST['engage']) && $_FILES['doc']['error']==UPLOAD_ERR_OK) {
+    $descr=[
+        1=>['pipe','w'],
+        2=>['file',__DIR__.'/errors.log','w']
+    ];
+    set_time_limit(180);
+    $p=proc_open(CMD.$_FILES['doc']['tmp_name'],$descr,$pipes);
+    $out=stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    proc_close($p);
+    $obj=json_decode($out);
+    var_dump($obj);
+}
+?>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>

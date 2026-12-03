@@ -1,0 +1,6 @@
+proxy.host=proxy.giustizia.it
+proxy.port=80
+# facoltativi
+proxy.user=ivan.scillone
+proxy.password=***
+proxy.nonProxyHosts=localhost|127.0.0.1
