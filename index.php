@@ -32,13 +32,18 @@ function recurse(object $x,int $level=0)
         echo $x.PHP_EOL;
     }
 }
+$f=new IntlDateFormatter('it',IntlDateFormatter::LONG,IntlDateFormatter::LONG);
 if (file_exists('output.txt')) {
     $out=file_get_contents('output.txt');
     $obj=json_decode($out);
     echo "<div><b>Status:</b> {$obj->status}</div>";
     echo "<div><b>File:</b> {$obj->file}</div>";
-    echo '<pre>';
     $xml=new SimpleXMLElement($obj->simpleReport);
+    echo "<div><b>Verifica firma:</b> {$xml->Signature->Indication}</div>";
+    $dateTime=new DateTimeImmutable($xml->Signature->SigningTime);
+    echo '<div><b>Data della firma:</b> '.$f->format($dateTime).'</div>';
+    echo "<div><b>Firmato da:</b> {$xml->Signature->SignedBy}</div>";
+    echo '<pre class="mt-3">';
     recurse($xml);
     /*
     $xml=new SimpleXMLElement($obj->detailedReport);
