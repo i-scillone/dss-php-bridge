@@ -20,7 +20,7 @@
         </form>
 <?php
 define('CMD','C:\Users\ivan.scillone\SICID\jre\bin\java.exe -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NUL -jar C:\apache\htdocs\dss-php-bridge\target\dss-php-bridge-1.0.0.jar ');
-function recurse(object $x,int $level=0)
+function recurse(SimpleXMLElement $x,int $level=0)
 {
     echo str_repeat('    ',$level)."<b>{$x->getName()}: </b>";
     if ($x->count()>0) {
@@ -32,13 +32,12 @@ function recurse(object $x,int $level=0)
         echo $x.PHP_EOL;
     }
 }
-$f=new IntlDateFormatter('it',IntlDateFormatter::LONG,IntlDateFormatter::LONG);
-if (file_exists('output.txt')) {
-    $out=file_get_contents('output.txt');
-    $obj=json_decode($out);
-    echo "<div><b>Status:</b> {$obj->status}</div>";
-    echo "<div><b>File:</b> {$obj->file}</div>";
-    $xml=new SimpleXMLElement($obj->simpleReport);
+function report(object $x)
+{
+    $f=new IntlDateFormatter('it',IntlDateFormatter::LONG,IntlDateFormatter::LONG);
+    echo "<div><b>Status:</b> {$x->status}</div>";
+    echo "<div><b>File:</b> {$x->file}</div>";
+    $xml=new SimpleXMLElement($x->simpleReport);
     echo "<div><b>Verifica firma:</b> {$xml->Signature->Indication}</div>";
     $dateTime=new DateTimeImmutable($xml->Signature->SigningTime);
     echo '<div><b>Data della firma:</b> '.$f->format($dateTime).'</div>';
@@ -46,12 +45,17 @@ if (file_exists('output.txt')) {
     echo '<pre class="mt-3">';
     recurse($xml);
     /*
-    $xml=new SimpleXMLElement($obj->detailedReport);
+    $xml=new SimpleXMLElement($x->detailedReport);
     recurse($xml);
-    $xml=new SimpleXMLElement($obj->diagnosticData);
+    $xml=new SimpleXMLElement($x->diagnosticData);
     recurse($xml);
     */
     echo "</pre>\n";
+}
+if (file_exists('output.txt')) {
+    $out=file_get_contents('output.txt');
+    $obj=json_decode($out);
+    report($obj);
 } elseif (isset($_POST['engage']) && $_FILES['doc']['error']==UPLOAD_ERR_OK) {
     $descr=[
         1=>['pipe','w'],
@@ -63,7 +67,7 @@ if (file_exists('output.txt')) {
     fclose($pipes[1]);
     proc_close($p);
     $obj=json_decode($out);
-    var_dump($obj);
+    report($obj);
 }
 ?>
     </div>
