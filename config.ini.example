@@ -1,0 +1,3 @@
+; Scrivi qui il percorso di Java e tutte le opzioni, ricordando che "-jar..."
+; viene aggiunto da PHP
+java=C:\Users\ivan.scillone\SICID\jre\bin\java.exe -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NUL
