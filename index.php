@@ -14,12 +14,18 @@
                 <label for="doc" class="form-label">Documento firmato</label>
                 <input id="doc" name="doc" type="file" class="form-control">
             </div>
+            <div>
+                <label for="ignore" class="from-check-label">Ignora output precedente</label>
+                <input id="ignore" name="ignore" type="checkbox" class="form-check-input" checked>
+            </div>
             <div class="mt-1">
                 <button id="engage" name="engage" type="submit" class="btn btn-primary">Controlla</button>
             </div>
         </form>
 <?php
-define('CMD','C:\Users\ivan.scillone\SICID\jre\bin\java.exe -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NUL -jar C:\apache\htdocs\dss-php-bridge\target\dss-php-bridge-1.0.0.jar ');
+$conf=parse_ini_file(__DIR__.'/config.ini');
+if ($conf===false) echo '<div class="mt-3 alert alert-danger">Manca il file di configurazione!</div>';
+define('CMD',$conf['java'].' -jar '.__DIR__.'/target/dss-php-bridge-1.0.0.jar ');
 function recurse(SimpleXMLElement $x,int $level=0)
 {
     echo str_repeat('    ',$level)."<b>{$x->getName()}: </b>";
@@ -52,7 +58,7 @@ function report(object $x)
     */
     echo "</pre>\n";
 }
-if (file_exists('output.txt')) {
+if (file_exists('output.txt') && !isset($_POST['ignore'])) {
     $out=file_get_contents('output.txt');
     $obj=json_decode($out);
     report($obj);

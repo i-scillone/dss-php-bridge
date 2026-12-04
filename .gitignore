@@ -1,6 +1,7 @@
-/errors.log
-/output.txt
-/proxy.properties
 /tsl-cache
+*.log
+*.txt
+*.ini
+*.properties
 *.p7m
 *.pdf
