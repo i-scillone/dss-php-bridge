@@ -35,7 +35,12 @@ function recurse(SimpleXMLElement $x,int $level=0)
             recurse($child,$level+1);
         }
     } else {
-        echo $x.PHP_EOL;
+        $class=match($x->getName()) {
+            'Warning'=>'text-bg-warning',
+            'Error'=>'text-bg-danger',
+            default=>''
+        };
+        echo "<span class=\"{$class}\">{$x}</span>\n";
     }
 }
 function report(object $x)
@@ -44,7 +49,11 @@ function report(object $x)
     echo "<div><b>Status:</b> {$x->status}</div>";
     echo "<div><b>File:</b> {$x->file}</div>";
     $xml=new SimpleXMLElement($x->simpleReport);
-    echo "<div><b>Verifica firma:</b> {$xml->Signature->Indication}</div>";
+    printf(
+        '<div><b>Verifica firma:</b> <span class="%s">%s</span></div>',
+        $xml->Signature->Indication=='TOTAL_PASSED'? 'text-bg-success': 'text-bg-warning',
+        $xml->Signature->Indication
+    );
     $dateTime=new DateTimeImmutable($xml->Signature->SigningTime);
     echo '<div><b>Data della firma:</b> '.$f->format($dateTime).'</div>';
     echo "<div><b>Firmato da:</b> {$xml->Signature->SignedBy}</div>";
