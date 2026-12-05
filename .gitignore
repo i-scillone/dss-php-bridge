@@ -2,8 +2,8 @@
 !/target/dss-php-bridge-1.0.0.jar
 /tsl-cache
 *.log
-*.txt
 *.ini
 *.properties
 *.p7m
 *.pdf
+*.json
