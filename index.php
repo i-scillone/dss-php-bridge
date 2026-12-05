@@ -58,8 +58,8 @@ function report(object $x)
     */
     echo "</pre>\n";
 }
-if (file_exists('output.txt') && !isset($_POST['ignore'])) {
-    $out=file_get_contents('output.txt');
+if (file_exists('output.json') && !isset($_POST['ignore'])) {
+    $out=file_get_contents('output.json');
     $obj=json_decode($out);
     report($obj);
 } elseif (isset($_POST['engage']) && $_FILES['doc']['error']==UPLOAD_ERR_OK) {

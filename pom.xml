@@ -34,58 +34,54 @@
 
     <!-- Dipendenze DSS -->
     <dependencies>
-
         <!-- Motore di validazione -->
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-validation</artifactId>
         </dependency>
-
         <!-- Politiche di validazione -->
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-policy-jaxb</artifactId>
         </dependency>
-
         <!-- CAdES / P7M -->
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-cades</artifactId>
         </dependency>
-
         <!-- PAdES / PDF -->
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-pades-pdfbox</artifactId>
         </dependency>
-
         <!-- CMS -->
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-cms-object</artifactId>
         </dependency>
-
         <!-- Servizi OCSP, CRL e Trusted Lists -->
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-service</artifactId>
         </dependency>
-
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-utils-apache-commons</artifactId>
         </dependency>
-
         <dependency>
           <groupId>org.slf4j</groupId>
           <artifactId>slf4j-simple</artifactId>
           <version>2.0.13</version>
         </dependency>
-
-	<dependency>
-	    <groupId>eu.europa.ec.joinup.sd-dss</groupId>
-	    <artifactId>dss-tsl-validation</artifactId>
-	    <version>6.5.1</version>
+        <dependency>
+            <groupId>eu.europa.ec.joinup.sd-dss</groupId>
+            <artifactId>dss-tsl-validation</artifactId>
+            <version>6.5.1</version>
+        </dependency>
+        <dependency>
+            <groupId>eu.europa.ec.joinup.sd-dss</groupId>
+            <artifactId>dss-crl-parser-x509crl</artifactId>
+            <version>6.5.1</version>
         </dependency>
     </dependencies>
 

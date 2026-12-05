@@ -1,3 +1,4 @@
+proxy.enabled=true
 proxy.host=proxy.giustizia.it
 proxy.port=80
 # facoltativi

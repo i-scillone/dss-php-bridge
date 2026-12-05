@@ -99,6 +99,10 @@ public class Main {
 
     /** Costruisce la configurazione proxy per DSS e imposta le proprietà JVM. */
     private static ProxyConfig buildProxyConfig(Properties p) {
+        if ("false".equalsIgnoreCase(
+                p.getProperty("proxy.enabled", "true").trim())) {
+            return null;   // nessun proxy: connessione diretta
+        }
         String host = trimmed(p, "proxy.host");
         String portStr = trimmed(p, "proxy.port");
         final String user = trimmed(p, "proxy.user");
@@ -196,7 +200,7 @@ public class Main {
             verifier.setAIASource(new DefaultAIASource(aiaLoader));
 
 	    File baseDir = findProxyFile().getAbsoluteFile().getParentFile();
-            verifier.setTrustedCertSources(TrustedLists.load(baseDir, proxyConfig)); 
+            verifier.setTrustedCertSources(TrustedLists.load(baseDir, proxyConfig));
 
             // Riconoscimento automatico del formato
             SignedDocumentValidator validator =
