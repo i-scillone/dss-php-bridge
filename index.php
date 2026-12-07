@@ -77,12 +77,15 @@ if (file_exists('output.json') && !isset($_POST['ignore'])) {
         2=>['file',__DIR__.'/errors.log','w']
     ];
     set_time_limit(180);
+    $start=microtime(true);
     $p=proc_open(CMD.$_FILES['doc']['tmp_name'],$descr,$pipes);
+    $end=microtime(true);
     $out=stream_get_contents($pipes[1]);
     fclose($pipes[1]);
     proc_close($p);
     $obj=json_decode($out);
     report($obj);
+    printf('<div class="alert alert-primary">Tempo d\'elaborazione: %f sec</div>',$end-$start);
 }
 ?>
     </div>
