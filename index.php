@@ -72,6 +72,7 @@ if (file_exists('output.json') && !isset($_POST['ignore'])) {
     $obj=json_decode($out);
     report($obj);
 } elseif (isset($_POST['engage']) && $_FILES['doc']['error']==UPLOAD_ERR_OK) {
+    echo "<div><b>Nome orig. del file:</b> {$_FILES['doc']['name']}</div>";
     $descr=[
         1=>['pipe','w'],
         2=>['file',__DIR__.'/errors.log','w']
